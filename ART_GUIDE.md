@@ -99,6 +99,33 @@ HTML/CSS 用生成的 `src/art/ui-tokens.css`（CSS 变量）。`node tools/chec
 
 ---
 
+## 4.5 图标图集
+
+**规则**
+- 同一类图标合成一张 **3:2、3×2 共 6 格**的图集一次生成；分界线固定在 x = 1/3、2/3，y = 1/2（推荐 1536 × 1024，每格 512 × 512）。
+- 统一底色 `ink #1E2A32`（纯色、无渐变），每格四周留约 12% 边距，同一视角（俯 30° 的 3/4 视角、朝右），同一光源（左上方）。
+- 不带文字、数字、水印；缩到 **54px** 还能认出轮廓。
+- 图标风格与游戏一致：低多边形、平面着色、哑光，颜色从第 1 节色板取。
+- 每个物体最暗的面也要明显亮于底色，否则抠底时会被吃掉（切图脚本实测确认过这个风险）。
+
+**流程**
+1. 提示词放在 `art/prompts/atlas-XX-<类别>.md`，自己用生图工具跑。
+2. `python3 tools/slice_atlas.py <图集.png> --names a,b,c,d,e,f --out assets/icons/<类别>`
+   - 切格 → 从格子边缘连通抠底（图标内部暗部不会被抠穿）→ 按内容重新居中留 12% 边 → 162 × 162（54px × 3 倍屏）→ 8-bit 调色板 PNG。
+   - `--keep-bg` 保留深色底不抠透明；`--tol` 调抠底容差（默认 30）。
+   - 同时输出 `_preview.png`：54px 下在墨色底 / 纸色底上的效果。
+3. 看警告和预览图，不合格就重新生成整张，不要单格补画（会破坏一致性）。
+
+**使用注意**
+- 纸白色图标（如纸船）在 `paper` 纸卡片上对比度很低，应放在 `ink` 深色底上（HUD 牌、按钮内的深色圆底）。
+- 一圈封闭的"洞"（如甜甜圈形状）不会被抠透明——脚本只抠和格子边缘连通的底色。要镂空的图标避免用环形，或者手动处理。
+
+| 图集 | 提示词 | 输出目录 | 状态 |
+|---|---|---|---|
+| 01 水沟物件：纸船、落叶、石子、雨滴、瓶盖、小旗 | `art/prompts/atlas-01-items.md` | `assets/icons/items/` | 提示词已写，待生成 |
+
+---
+
 ## 5. 禁用清单
 
 **默认禁用**
@@ -155,4 +182,4 @@ const leafMat = new THREE.MeshLambertMaterial({ color: PALETTE.leaf, flatShading
   border-bottom: var(--ui-edge-thickness) solid var(--ui-button-edge); border-radius: var(--ui-radius-button); }
 ```
 
-改色流程：改 `src/art/palette.js` → `node tools/gen-ui-css.mjs` → `node tools/check-colors.mjs` → 更新本文档表格。
+改色流程：改 `src/art/palette.js` → `node tools/gen-ui-css.mjs` → `node tools/check-colors.mjs` → 更新本文档表格（图集提示词里的 hex 也要同步改）。
