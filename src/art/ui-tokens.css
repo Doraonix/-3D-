@@ -1,0 +1,28 @@
+/* 自动生成，请勿手改。来源：src/art/palette.js（node tools/gen-ui-css.mjs） */
+:root {
+  --c-water-deep: #2E4250;
+  --c-water-mid: #3F5868;
+  --c-water-shallow: #5E7A88;
+  --c-fog: #8A9AA3;
+  --c-concrete: #7D878C;
+  --c-wetline: #56616A;
+  --c-pebble: #A39D91;
+  --c-leaf: #AE9563;
+  --c-accent: #E9B44C;
+  --c-accent-dark: #B8862E;
+  --c-paper: #F3F0E7;
+  --c-ink: #1E2A32;
+  --ui-text: #1E2A32;
+  --ui-text-on-dark: #F3F0E7;
+  --ui-button-bg: #E9B44C;
+  --ui-button-text: #1E2A32;
+  --ui-button-edge: #B8862E;
+  --ui-ghost-border: #1E2A3259;
+  --ui-hud-bg: #1E2A32C8;
+  --ui-card-bg: #F3F0E7;
+  --ui-card-edge: #7D878C;
+  --ui-card-fold: #7D878C66;
+  --ui-radius-button: 6px;
+  --ui-radius-card: 4px;
+  --ui-edge-thickness: 3px;
+}
